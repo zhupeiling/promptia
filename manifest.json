@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Promptia",
+  "version": "0.2.6",
+  "description": "A prompt IDE prototype for browser assistants.",
+  "permissions": ["storage", "contextMenus", "activeTab", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "Open Promptia"
+  },
+  "background": {
+    "service_worker": "src/background/index.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/index.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-promptia-dock": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "mac": "Command+Shift+Y"
+      },
+      "description": "Toggle Promptia page dock"
+    },
+    "open-promptia-dock": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+U",
+        "mac": "Command+Shift+U"
+      },
+      "description": "Open Promptia page dock"
+    }
+  }
+}

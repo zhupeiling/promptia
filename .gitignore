@@ -1,0 +1,8 @@
+.codex
+.DS_Store
+models/
+*.log
+
+# Local data / research artifacts
+prompt10000.json
+提示词工程.pdf
